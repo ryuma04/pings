@@ -84,11 +84,12 @@ fun PingsApp(vm: PingsViewModel) {
     val permLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions()
     ) {
+        vm.meshHub.start()
         vm.startMeshService()
     }
 
     LaunchedEffect(Unit) {
-        vm.startMeshService()
+        vm.meshHub.start()
         permLauncher.launch(requiredPerms)
     }
 
@@ -133,7 +134,7 @@ fun PingsApp(vm: PingsViewModel) {
                         )
                     }
                     Text(
-                        text = "${vm.identity.label.uppercase()} · +REPORT",
+                        text = "${nodeLabel.uppercase()} · +REPORT",
                         fontFamily = SpaceMono,
                         fontSize = 10.sp,
                         color = PingsColors.TextSecondary,

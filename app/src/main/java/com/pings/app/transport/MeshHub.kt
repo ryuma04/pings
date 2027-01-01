@@ -39,8 +39,11 @@ class MeshHub(
     private val transports = listOf<MeshTransport>(bleTransport, udpTransport, wifiAwareTransport)
 
     @Volatile var bleEnabled: Boolean = true
+        private set
     @Volatile var udpEnabled: Boolean = true
+        private set
     @Volatile var wifiAwareEnabled: Boolean = true
+        private set
 
     private var gossipJob: Job? = null
 

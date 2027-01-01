@@ -5,7 +5,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.net.DatagramPacket
 import java.net.DatagramSocket
@@ -20,7 +19,7 @@ import java.util.concurrent.ConcurrentHashMap
  * Works great across phones on the same hotspot/router or when Wi-Fi Aware hardware is unavailable.
  */
 class UdpMeshTransport(
-    private val port: Int = DEFAULT_PORT
+    private val listenPort: Int = DEFAULT_PORT
 ) : MeshTransport {
 
     override val name: String = "UDP"
@@ -40,22 +39,23 @@ class UdpMeshTransport(
     private val localIps = ConcurrentHashMap.newKeySet<String>()
 
     override fun start() {
-        if (isActive) return
-        refreshLocalIps()
-        try {
-            val sock = DatagramSocket(null).apply {
-                reuseAddress = true
-                broadcast = true
-                bind(InetSocketAddress(port))
-            }
-            socket = sock
-            isActive = true
-            statusDetail = "Port $port"
-            onStatusChanged?.invoke()
+        if (isActive || listenJob?.isActive == true) return
+        listenJob = scope.launch {
+            refreshLocalIps()
+            try {
+                val sock = DatagramSocket(null).apply {
+                    reuseAddress = true
+                    broadcast = true
+                    bind(InetSocketAddress(listenPort))
+                }
+                socket = sock
+                this@UdpMeshTransport.isActive = true
+                statusDetail = "Port $listenPort"
+                Log.i(TAG, "UDP listening on port $listenPort")
+                onStatusChanged?.invoke()
 
-            listenJob = scope.launch {
                 val buf = ByteArray(4096)
-                while (isActive && !sock.isClosed) {
+                while (this@UdpMeshTransport.isActive && !sock.isClosed) {
                     try {
                         val packet = DatagramPacket(buf, buf.size)
                         sock.receive(packet)
@@ -65,15 +65,15 @@ class UdpMeshTransport(
                         val payload = packet.data.copyOfRange(packet.offset, packet.offset + packet.length)
                         onFrameReceived?.invoke(payload, name, null)
                     } catch (_: Exception) {
-                        if (!isActive) break
+                        if (!this@UdpMeshTransport.isActive) break
                     }
                 }
+            } catch (e: Exception) {
+                Log.w(TAG, "UDP start failed: ${e.message}", e)
+                this@UdpMeshTransport.isActive = false
+                statusDetail = "UDP err: ${e.javaClass.simpleName}"
+                onStatusChanged?.invoke()
             }
-        } catch (e: Exception) {
-            Log.w(TAG, "UDP start failed: ${e.message}")
-            isActive = false
-            statusDetail = "UDP unavailable"
-            onStatusChanged?.invoke()
         }
     }
 
@@ -92,8 +92,8 @@ class UdpMeshTransport(
         if (!isActive || sock.isClosed || frame.size > 4000) return
         scope.launch {
             val targets = LinkedHashSet<InetSocketAddress>()
-            targets.add(InetSocketAddress(InetAddress.getByName("255.255.255.255"), port))
-            computeSubnetBroadcasts().forEach { targets.add(InetSocketAddress(it, port)) }
+            targets.add(InetSocketAddress(InetAddress.getByName("255.255.255.255"), listenPort))
+            computeSubnetBroadcasts().forEach { targets.add(InetSocketAddress(it, listenPort)) }
             learnedPeers.values.forEach { targets.add(it) }
 
             targets.forEach { target ->

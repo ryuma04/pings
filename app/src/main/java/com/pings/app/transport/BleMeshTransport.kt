@@ -87,26 +87,30 @@ class BleMeshTransport(
     override fun start() {
         if (isActive) return
         if (!context.packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE)) {
+            Log.w(TAG, "BLE skipped: no FEATURE_BLUETOOTH_LE")
             updateStatus(false, "No BLE hardware")
             return
         }
         val bt = adapter
         if (bt == null || !bt.isEnabled) {
+            Log.w(TAG, "BLE skipped: adapter=$bt enabled=${bt?.isEnabled}")
             updateStatus(false, "Bluetooth off")
             return
         }
         if (!hasBlePermissions()) {
+            Log.w(TAG, "BLE skipped: missing runtime permissions")
             updateStatus(false, "Grant BLE perms")
             return
         }
 
         try {
-            startGattServer()
-            startAdvertising(bt)
-            startScanning(bt)
+            runCatching { startGattServer() }.onFailure { Log.w(TAG, "GATT server error: ${it.message}") }
+            runCatching { startAdvertising(bt) }.onFailure { Log.w(TAG, "BLE advertise error: ${it.message}") }
+            runCatching { startScanning(bt) }.onFailure { Log.w(TAG, "BLE scan error: ${it.message}") }
+            Log.i(TAG, "BLE mesh started successfully")
             updateStatus(true, "Scanning + Advertising")
         } catch (e: Exception) {
-            Log.w(TAG, "BLE start failed: ${e.message}")
+            Log.w(TAG, "BLE start failed: ${e.message}", e)
             updateStatus(false, "BLE error: ${e.message?.take(24)}")
         }
     }

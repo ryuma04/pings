@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pings.app.RecordCodecTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2027-01-01T17:59:49.057Z" hostname="RYUMA" time="0.006">
+  <properties/>
+  <testcase name="gossipDigestFrameRoundTrips" classname="com.pings.app.RecordCodecTest" time="0.002"/>
+  <testcase name="recordFrameRoundTripsLosslessly" classname="com.pings.app.RecordCodecTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -170,20 +169,27 @@ fun FeedScreen(
         }
 
         item {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(listOf("ALL", "SOS", "NEEDS", "OFFERS", "ADVISORY")) { f ->
-                    val sel = f == filter
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                listOf("ALL", "SOS", "NEEDS", "OFFERS", "ADV").forEach { f ->
+                    val filterKey = if (f == "ADV") "ADVISORY" else f
+                    val sel = filterKey == filter
                     Text(
                         text = f,
                         fontFamily = SpaceMono,
                         fontSize = 10.sp,
+                        maxLines = 1,
+                        softWrap = false,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                         color = if (sel) Color.Black else PingsColors.TextSecondary,
                         modifier = Modifier
                             .clip(RoundedCornerShape(999.dp))
                             .background(if (sel) PingsColors.TextDisplay else PingsColors.Surface)
                             .border(1.dp, if (sel) PingsColors.TextDisplay else PingsColors.Border, RoundedCornerShape(999.dp))
-                            .clickable { filter = f }
-                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                            .clickable { filter = filterKey }
+                            .padding(horizontal = 11.dp, vertical = 6.dp)
                     )
                 }
             }

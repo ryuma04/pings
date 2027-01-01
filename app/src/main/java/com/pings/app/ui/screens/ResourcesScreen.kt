@@ -59,38 +59,36 @@ fun ResourcesScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column {
-                    Text("RESOURCES", fontFamily = SpaceMono, fontSize = 11.sp, color = PingsColors.TextSecondary)
-                    Text(
-                        "${matches.size} auto-matched offline",
-                        fontFamily = SpaceGrotesk,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 20.sp,
-                        color = PingsColors.TextDisplay
-                    )
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text("RESOURCES", fontFamily = SpaceMono, fontSize = 11.sp, color = PingsColors.TextSecondary)
+                Text(
+                    "${matches.size} auto-matched offline",
+                    fontFamily = SpaceGrotesk,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 20.sp,
+                    color = PingsColors.TextDisplay
+                )
+                Spacer(Modifier.height(10.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     Button(
                         onClick = { onOpenCreate(RecordKind.RESOURCE_NEED) },
                         colors = ButtonDefaults.buttonColors(containerColor = PingsColors.TextDisplay, contentColor = Color.Black),
                         shape = RoundedCornerShape(6.dp),
-                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                        modifier = Modifier.height(32.dp)
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                        modifier = Modifier.weight(1f).height(36.dp)
                     ) {
-                        Text("+ NEED", fontFamily = SpaceMono, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text("+ POST NEED", fontFamily = SpaceMono, fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                     }
                     OutlinedButton(
                         onClick = { onOpenCreate(RecordKind.RESOURCE_OFFER) },
                         shape = RoundedCornerShape(6.dp),
-                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                        modifier = Modifier.height(32.dp)
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                        modifier = Modifier.weight(1f).height(36.dp)
                     ) {
-                        Text("+ OFFER", fontFamily = SpaceMono, fontSize = 10.sp, color = PingsColors.TextPrimary)
+                        Text("+ POST OFFER", fontFamily = SpaceMono, fontSize = 10.sp, color = PingsColors.TextPrimary, maxLines = 1)
                     }
                 }
             }
