@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.pings.app-mergeDebugResources-43:/values-v30/values-v30.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\S S\\.gradle\\caches\\8.13\\transforms\\286dbe22ffa862ded9b54d2572c1ef7c\\transformed\\material3-release\\res\\values-v30\\values-v30.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "72",
+                        "endOffsets": "123"
+                    }
+                }
+            ]
+        }
+    ]
+}

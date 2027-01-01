@@ -1,0 +1,26 @@
+[
+    {
+        "merged": "com.pings.app-debug-45:/font_space_grotesk.ttf.flat",
+        "source": "com.pings.app-main-47:/font/space_grotesk.ttf"
+    },
+    {
+        "merged": "com.pings.app-debug-45:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.pings.app-main-47:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.pings.app-debug-45:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.pings.app-main-47:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.pings.app-debug-45:/font_space_mono_bold.ttf.flat",
+        "source": "com.pings.app-main-47:/font/space_mono_bold.ttf"
+    },
+    {
+        "merged": "com.pings.app-debug-45:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.pings.app-main-47:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.pings.app-debug-45:/font_space_mono_regular.ttf.flat",
+        "source": "com.pings.app-main-47:/font/space_mono_regular.ttf"
+    }
+]
